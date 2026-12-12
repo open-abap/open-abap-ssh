@@ -11,7 +11,7 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD own_proposal.
     DATA lo_random TYPE REF TO zcl_oassh_random_fixed.
     DATA ls_data TYPE zcl_oassh_message_20=>ty_data.
-    lo_random = NEW #( iv_pattern = '0102' ).
+    lo_random = NEW #( '0102' ).
     ls_data = zcl_oassh_message_20=>create( lo_random ).
     cl_abap_unit_assert=>assert_equals(
       act = ls_data-cookie
@@ -45,7 +45,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_stream TYPE REF TO zcl_oassh_stream.
     DATA ls_expected TYPE zcl_oassh_message_20=>ty_data.
     DATA ls_actual TYPE zcl_oassh_message_20=>ty_data.
-    lo_random = NEW #( iv_pattern = 'AB' ).
+    lo_random = NEW #( 'AB' ).
     ls_expected = zcl_oassh_message_20=>create( lo_random ).
     lo_stream = zcl_oassh_message_20=>serialize( ls_expected ).
     ls_actual = zcl_oassh_message_20=>parse( lo_stream ).
@@ -64,7 +64,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA ls_data TYPE zcl_oassh_message_20=>ty_data.
     DATA lx_error TYPE REF TO zcx_oassh_error.
     DATA lv_reason TYPE symsgno.
-    lo_random = NEW #( iv_pattern = 'AB' ).
+    lo_random = NEW #( 'AB' ).
     ls_data = zcl_oassh_message_20=>create( lo_random ).
     ls_data-reserved = 1.
     lo_stream = zcl_oassh_message_20=>serialize( ls_data ).

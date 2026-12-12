@@ -131,7 +131,7 @@ CLASS ltcl_test IMPLEMENTATION.
     lo_channel = NEW #( ).
     lo_channel->open( ).
     lo_channel->receive( '5B00000000000000070020000000008000' ).
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     lv_chunk = li_random->bytes( 32768 ).
     lo_stream = NEW #( ).
     lo_stream->append( '5E' ).
@@ -163,7 +163,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lx_error TYPE REF TO zcx_oassh_error.
     DATA lv_data TYPE xstring.
     DATA lv_reason TYPE symsgno.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     lv_data = li_random->bytes( 32768 ).
     lo_channel = NEW #( ).
     lo_channel->open( ).

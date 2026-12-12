@@ -315,7 +315,7 @@ CLASS ltcl_test IMPLEMENTATION.
     APPEND '00000004612C2C62' TO lt_fixtures.
     APPEND '00000003612062' TO lt_fixtures.
     APPEND '00000003610A62' TO lt_fixtures.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '61' ).
+    li_random = NEW zcl_oassh_random_fixed( '61' ).
     lo_builder = NEW #( ).
     lo_builder->string_encode( li_random->bytes( 65 ) ).
     APPEND lo_builder->get( ) TO lt_fixtures.
@@ -349,7 +349,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DO 1024 TIMES.
       mo_stream->append( lv_chunk ).
     ENDDO.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = lv_chunk ).
+    li_random = NEW zcl_oassh_random_fixed( lv_chunk ).
     lv_expected = li_random->bytes( 8192 ).
     cl_abap_unit_assert=>assert_equals(
       act = mo_stream->get( )
@@ -403,7 +403,7 @@ CLASS ltcl_test IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       act = mo_stream->find_cr_lf( )
       exp = 4096 ).
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     lv_expected = li_random->bytes( 4096 ).
     cl_abap_unit_assert=>assert_equals(
       act = mo_stream->take( 4096 )

@@ -80,7 +80,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_large_e TYPE xstring.
     DATA lv_offset TYPE i.
     DATA lv_even_last TYPE x LENGTH 1 VALUE '4C'.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'FF' ).
+    li_random = NEW zcl_oassh_random_fixed( 'FF' ).
     lv_n = modulus( ).
     lv_offset = xstrlen( lv_n ) - 1.
     lv_prefix = lv_n(lv_offset).

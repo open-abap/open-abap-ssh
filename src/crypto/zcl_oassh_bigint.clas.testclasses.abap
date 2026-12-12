@@ -63,7 +63,7 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD normalize_large_prefix.
     DATA li_random TYPE REF TO zif_oassh_random.
     DATA lv_value TYPE xstring.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '00' ).
+    li_random = NEW zcl_oassh_random_fixed( '00' ).
     lv_value = li_random->bytes( 4096 ) && '01'.
     cl_abap_unit_assert=>assert_equals(
       act = zcl_oassh_bigint=>compare( iv_a = lv_value iv_b = '01' )

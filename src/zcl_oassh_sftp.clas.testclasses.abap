@@ -292,7 +292,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA li_random TYPE REF TO zif_oassh_random.
     DATA lv_chunk TYPE xstring.
     DATA lv_out TYPE xstring.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '5A' ).
+    li_random = NEW zcl_oassh_random_fixed( '5A' ).
     lv_chunk = li_random->bytes( 32768 ).
     lv_out = mo_sftp->start_download( 'large' ).
     lv_out = mo_sftp->receive( '000000050200000003' ).
@@ -424,7 +424,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_tail TYPE xstring.
     DATA lv_out TYPE xstring.
     DATA lv_prefix TYPE xstring.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '5A' ).
+    li_random = NEW zcl_oassh_random_fixed( '5A' ).
     lv_data = li_random->bytes( 32768 ).
     lv_tail = 'BB'.
     CONCATENATE lv_data lv_tail INTO lv_data IN BYTE MODE.

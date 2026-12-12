@@ -1438,7 +1438,7 @@ CLASS zcl_oassh IMPLEMENTATION.
     mv_password_supplied = iv_password_supplied.
     mv_private_seed = iv_private_seed.
     mo_stream = NEW #( ).
-    mo_plain_packet = NEW #( ii_random = mi_random ).
+    mo_plain_packet = NEW #( mi_random ).
     mo_transport = NEW #(
       ii_random        = mi_random
       ii_host_verifier = ii_host_verifier

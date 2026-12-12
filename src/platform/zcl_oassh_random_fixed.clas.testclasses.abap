@@ -25,7 +25,7 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD custom_pattern.
 
     DATA li_random TYPE REF TO zif_oassh_random.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '1122' ).
+    li_random = NEW zcl_oassh_random_fixed( '1122' ).
 
     cl_abap_unit_assert=>assert_equals(
       act = li_random->bytes( 4 )
@@ -37,7 +37,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     " length not a multiple of the pattern wraps mid-pattern
     DATA li_random TYPE REF TO zif_oassh_random.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '1122' ).
+    li_random = NEW zcl_oassh_random_fixed( '1122' ).
 
     cl_abap_unit_assert=>assert_equals(
       act = li_random->bytes( 3 )
@@ -64,7 +64,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_actual  TYPE xstring.
     DATA lv_expected TYPE xstring.
 
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '112233' ).
+    li_random = NEW zcl_oassh_random_fixed( '112233' ).
 
     lv_actual = li_random->bytes( 32768 ).
 

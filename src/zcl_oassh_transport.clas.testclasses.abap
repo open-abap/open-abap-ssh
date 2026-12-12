@@ -153,7 +153,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_random TYPE REF TO zcl_oassh_random_fixed.
     DATA lo_verifier TYPE REF TO lcl_verifier.
     DATA ls_server TYPE zcl_oassh_message_20=>ty_data.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     ro_transport = NEW #(
       ii_random        = lo_random
@@ -311,7 +311,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_verifier TYPE REF TO lcl_verifier.
     DATA ls_server TYPE zcl_oassh_message_20=>ty_data.
     DATA lx_error TYPE REF TO zcx_oassh_error.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -369,7 +369,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_empty_password TYPE xstring.
     DATA lv_payload TYPE xstring.
     DATA lv_reason TYPE symsgno.
-    lo_random = NEW #( iv_pattern = '01' ).
+    lo_random = NEW #( '01' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -419,7 +419,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_transport TYPE REF TO zcl_oassh_transport.
     DATA lo_verifier TYPE REF TO lcl_verifier.
     DATA lx_error TYPE REF TO zcx_oassh_error.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -448,7 +448,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA ls_server TYPE zcl_oassh_message_20=>ty_data.
     DATA ls_reply TYPE zcl_oassh_message_dh_31=>ty_data.
     DATA lx_error TYPE REF TO zcx_oassh_error.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -510,7 +510,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_message_id TYPE x LENGTH 1.
     DATA lo_packet TYPE REF TO zcl_oassh_packet.
 
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -606,7 +606,7 @@ CLASS ltcl_test IMPLEMENTATION.
     lo_packet = lo_transport->get_packet( ).
     lv_session_id = lo_transport->get_session_id( ).
 
-    lo_server_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_server_random = NEW #( '0102030405060708' ).
     ls_server = zcl_oassh_message_20=>create( lo_server_random ).
     DELETE ls_server-server_host_key_algorithms
       WHERE table_line = zcl_oassh_transport=>c_host_ed25519.
@@ -684,7 +684,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_stream TYPE REF TO zcl_oassh_stream.
     DATA lv_payload TYPE xstring.
 
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -772,7 +772,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_random TYPE REF TO zcl_oassh_random_fixed.
     DATA lo_transport TYPE REF TO zcl_oassh_transport.
     DATA lo_verifier TYPE REF TO lcl_verifier.
-    lo_random = NEW #( iv_pattern = '01' ).
+    lo_random = NEW #( '01' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -1039,7 +1039,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA ls_reply TYPE zcl_oassh_message_ecdh_31=>ty_data.
     DATA lx_error TYPE REF TO zcx_oassh_error.
     DATA lv_reason TYPE symsgno.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -1071,7 +1071,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_verifier TYPE REF TO lcl_verifier.
     DATA lo_transport TYPE REF TO zcl_oassh_transport.
     DATA ls_server TYPE zcl_oassh_message_20=>ty_data.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -1114,7 +1114,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_payload TYPE xstring.
     DATA lv_server_payload TYPE xstring.
 
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
@@ -1148,7 +1148,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_transport TYPE REF TO zcl_oassh_transport.
     DATA lo_verifier TYPE REF TO lcl_verifier.
     DATA ls_server TYPE zcl_oassh_message_20=>ty_data.
-    lo_random = NEW #( iv_pattern = '0102030405060708' ).
+    lo_random = NEW #( '0102030405060708' ).
     lo_verifier = NEW #( ).
     lo_transport = NEW #(
       ii_random        = lo_random
