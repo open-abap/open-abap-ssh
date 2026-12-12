@@ -646,7 +646,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -689,7 +689,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_expected TYPE xstring.
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -930,7 +930,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -978,7 +978,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -1020,7 +1020,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -1061,7 +1061,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -1140,7 +1140,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -1164,7 +1164,7 @@ CLASS ltcl_test IMPLEMENTATION.
     lv_sent = lo_mock->get_sent( ).
     lv_client_length = xstrlen( zcl_oassh_ascii=>to_xstring( 'SSH-2.0-abap' ) ) + 2.
     lv_wire = lv_sent+lv_client_length.
-    lo_decoder = NEW #( ii_random = li_random ).
+    lo_decoder = NEW #( li_random ).
     lo_stream = NEW #( lo_decoder->decode( lv_wire ) ).
     ls_kexinit = zcl_oassh_message_20=>parse( lo_stream ).
     cl_abap_unit_assert=>assert_equals(
@@ -1192,7 +1192,7 @@ CLASS ltcl_test IMPLEMENTATION.
 * RFC 4253 section 4.2: 253 bytes plus CR LF is the maximum accepted line.
     lo_ssh = build_ssh( ).
     lo_ssh->mi_socket->connect( ).
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '41' ).
+    li_random = NEW zcl_oassh_random_fixed( '41' ).
     lv_line = '5353482D322E302D' &&
       li_random->bytes( 245 ) &&
       zcl_oassh_ascii=>c_cr_lf.
@@ -1216,7 +1216,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
 * 254 bytes before CR LF exceeds the 255-byte inclusive maximum.
     lo_ssh = build_ssh( ).
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '41' ).
+    li_random = NEW zcl_oassh_random_fixed( '41' ).
     lv_line = '5353482D322E302D' &&
       li_random->bytes( 246 ) &&
       zcl_oassh_ascii=>c_cr_lf.
@@ -1251,7 +1251,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
 * An unterminated diagnostic line is bounded even when fragmented.
     lo_ssh = build_ssh( ).
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '41' ).
+    li_random = NEW zcl_oassh_random_fixed( '41' ).
     lo_ssh->mo_stream->append( li_random->bytes( 35000 ) ).
     lo_ssh->process_version( ).
     cl_abap_unit_assert=>assert_true( lo_ssh->mv_version_prefix_checked ).
@@ -1945,7 +1945,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket
@@ -2238,7 +2238,7 @@ CLASS ltcl_test IMPLEMENTATION.
 
     lo_mock = NEW #( ).
     li_socket = lo_mock.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AB' ).
+    li_random = NEW zcl_oassh_random_fixed( 'AB' ).
     li_verifier = NEW lcl_host_verifier( ).
     lo_ssh = NEW #(
       ii_socket        = li_socket

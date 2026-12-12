@@ -105,7 +105,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_part TYPE xstring.
     DATA lv_slice TYPE xstring.
     DATA lv_offset TYPE i.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '0011223344556677' ).
+    li_random = NEW zcl_oassh_random_fixed( '0011223344556677' ).
     lv_plain = li_random->bytes( 4096 ).
     lo_whole = NEW #(
       iv_key     = c_key

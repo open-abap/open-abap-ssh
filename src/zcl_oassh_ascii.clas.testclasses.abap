@@ -39,7 +39,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA li_random TYPE REF TO zif_oassh_random.
     DATA lv_data TYPE xstring.
     DATA lv_expected TYPE string.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '41424344090A0D20' ).
+    li_random = NEW zcl_oassh_random_fixed( '41424344090A0D20' ).
     lv_data = li_random->bytes( 32768 ).
     lv_expected = cl_abap_codepage=>convert_from( lv_data ).
     cl_abap_unit_assert=>assert_equals(
@@ -51,7 +51,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA li_random TYPE REF TO zif_oassh_random.
     DATA lv_data TYPE xstring.
     DATA lv_expected TYPE string.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '41424344' ).
+    li_random = NEW zcl_oassh_random_fixed( '41424344' ).
     lv_data = li_random->bytes( 32768 ).
     lv_expected = cl_abap_codepage=>convert_from( lv_data ).
     cl_abap_unit_assert=>assert_equals(
@@ -67,8 +67,8 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_data TYPE xstring.
     DATA lv_expected_hex TYPE xstring.
     DATA lv_expected TYPE string.
-    li_input = NEW zcl_oassh_random_fixed( iv_pattern = '4100' ).
-    li_expected = NEW zcl_oassh_random_fixed( iv_pattern = '41' ).
+    li_input = NEW zcl_oassh_random_fixed( '4100' ).
+    li_expected = NEW zcl_oassh_random_fixed( '41' ).
     lv_data = li_input->bytes( 8192 ).
     lv_expected_hex = li_expected->bytes( 4096 ).
     lv_expected = cl_abap_codepage=>convert_from( lv_expected_hex ).

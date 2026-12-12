@@ -56,8 +56,8 @@ CLASS ltcl_test IMPLEMENTATION.
   METHOD plain_framing.
     DATA lo_random TYPE REF TO zcl_oassh_random_fixed.
     DATA lo_packet TYPE REF TO zcl_oassh_packet.
-    lo_random = NEW #( iv_pattern = 'AA' ).
-    lo_packet = NEW #( ii_random = lo_random ).
+    lo_random = NEW #( 'AA' ).
+    lo_packet = NEW #( lo_random ).
     cl_abap_unit_assert=>assert_equals(
       act = lo_packet->encode( '14' )
       exp = '0000000C0A14AAAAAAAAAAAAAAAAAAAA' ).
@@ -73,7 +73,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_receiver TYPE REF TO zcl_oassh_packet.
     DATA lv_wire TYPE xstring.
 
-    lo_random = NEW #( iv_pattern = 'ABCD' ).
+    lo_random = NEW #( 'ABCD' ).
     lo_sender = NEW #(
       ii_random      = lo_random
       iv_encrypt_key = lc_key
@@ -108,7 +108,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_mac TYPE xstring.
     DATA lv_mac_offset TYPE i.
 
-    lo_random = NEW #( iv_pattern = 'ABCD' ).
+    lo_random = NEW #( 'ABCD' ).
     lo_sender = NEW #(
       ii_random      = lo_random
       iv_encrypt_key = lc_key
@@ -213,7 +213,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_first TYPE xstring.
     DATA lv_second TYPE xstring.
 
-    lo_random = NEW #( iv_pattern = '00' ).
+    lo_random = NEW #( '00' ).
     lo_sender = NEW #(
       ii_random      = lo_random
       iv_encrypt_mac = lc_mac ).
@@ -286,7 +286,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_random TYPE REF TO zcl_oassh_random_fixed.
     DATA lo_default TYPE REF TO zcl_oassh_packet.
     DATA lo_continued TYPE REF TO zcl_oassh_packet.
-    lo_random = NEW #( iv_pattern = '00' ).
+    lo_random = NEW #( '00' ).
     lo_default = NEW #(
       ii_random      = lo_random
       iv_encrypt_mac = lc_mac ).
@@ -413,7 +413,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_packet TYPE REF TO zcl_oassh_packet.
     DATA lx_error TYPE REF TO zcx_oassh_error.
     DATA lv_reason TYPE symsgno.
-    lo_packet = NEW #( ii_random = NEW zcl_oassh_random_fixed( ) ).
+    lo_packet = NEW #( NEW zcl_oassh_random_fixed( ) ).
     TRY.
         lo_packet->decode( iv_packet ).
       CATCH zcx_oassh_error INTO lx_error.
@@ -456,7 +456,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_reason TYPE symsgno.
     DATA lv_wire TYPE xstring.
     DATA lv_bad_mac TYPE xstring.
-    lo_packet = NEW #( ii_random = NEW zcl_oassh_random_fixed( ) ).
+    lo_packet = NEW #( NEW zcl_oassh_random_fixed( ) ).
     li_random = NEW zcl_oassh_random_fixed( ).
     TRY.
         lo_packet->encode( li_random->bytes( 32782 ) ).
@@ -518,7 +518,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lv_data TYPE xstring.
     DATA lv_wire TYPE xstring.
     DATA lv_reason TYPE symsgno.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '41' ).
+    li_random = NEW zcl_oassh_random_fixed( '41' ).
     lv_data = li_random->bytes( 32768 ).
 * SSH_MSG_CHANNEL_EXTENDED_DATA carries four more envelope bytes than DATA.
 * The full advertised data maximum must remain a valid transport payload.
@@ -531,8 +531,8 @@ CLASS ltcl_test IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       act = xstrlen( lv_payload )
       exp = zcl_oassh_packet=>c_max_payload_length ).
-    lo_sender = NEW #( ii_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AA' ) ).
-    lo_receiver = NEW #( ii_random = NEW zcl_oassh_random_fixed( iv_pattern = 'AA' ) ).
+    lo_sender = NEW #( NEW zcl_oassh_random_fixed( iv_pattern = 'AA' ) ).
+    lo_receiver = NEW #( NEW zcl_oassh_random_fixed( iv_pattern = 'AA' ) ).
     lv_wire = lo_sender->encode( lv_payload ).
     cl_abap_unit_assert=>assert_equals(
       act = lo_receiver->decode( lv_wire )

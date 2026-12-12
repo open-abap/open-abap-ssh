@@ -45,7 +45,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA li_random TYPE REF TO zif_oassh_random.
     DATA lv_plain TYPE xstring.
     DATA lv_cipher TYPE xstring.
-    li_random = NEW zcl_oassh_random_fixed( iv_pattern = '0001020304050607' ).
+    li_random = NEW zcl_oassh_random_fixed( '0001020304050607' ).
     lv_plain = li_random->bytes( 32768 ).
     lv_cipher = zcl_oassh_chacha20=>crypt_ssh(
       iv_key     = '000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F'
