@@ -450,9 +450,7 @@ CLASS ltcl_test IMPLEMENTATION.
       act = mo_stream->get( )
       exp = '01' ).
 
-    cl_abap_unit_assert=>assert_equals(
-      act = mo_stream->boolean_decode( )
-      exp = abap_true ).
+    cl_abap_unit_assert=>assert_true( mo_stream->boolean_decode( ) ).
 
   ENDMETHOD.
 
@@ -464,9 +462,7 @@ CLASS ltcl_test IMPLEMENTATION.
       act = mo_stream->get( )
       exp = '00' ).
 
-    cl_abap_unit_assert=>assert_equals(
-      act = mo_stream->boolean_decode( )
-      exp = abap_false ).
+    cl_abap_unit_assert=>assert_false( mo_stream->boolean_decode( ) ).
 
   ENDMETHOD.
 
@@ -476,9 +472,7 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_stream TYPE REF TO zcl_oassh_stream.
     CREATE OBJECT lo_stream EXPORTING iv_hex = 'FF'.
 
-    cl_abap_unit_assert=>assert_equals(
-      act = lo_stream->boolean_decode( )
-      exp = abap_true ).
+    cl_abap_unit_assert=>assert_true( lo_stream->boolean_decode( ) ).
 
   ENDMETHOD.
 

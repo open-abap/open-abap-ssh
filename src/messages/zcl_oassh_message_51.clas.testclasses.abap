@@ -34,8 +34,6 @@ CLASS ltcl_test IMPLEMENTATION.
     ls_expected-partial_success = abap_true.
     lo_stream = zcl_oassh_message_51=>serialize( ls_expected ).
     ls_actual = zcl_oassh_message_51=>parse( lo_stream ).
-    cl_abap_unit_assert=>assert_equals(
-      act = ls_actual-partial_success
-      exp = abap_true ).
+    cl_abap_unit_assert=>assert_true( ls_actual-partial_success ).
   ENDMETHOD.
 ENDCLASS.
