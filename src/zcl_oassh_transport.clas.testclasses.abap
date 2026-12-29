@@ -246,22 +246,18 @@ CLASS ltcl_test IMPLEMENTATION.
 
 
   METHOD signature_ok.
-    cl_abap_unit_assert=>assert_equals(
-      act = zcl_oassh_transport=>verify_server_signature(
-        iv_host_key      = host_key( )
-        iv_signature     = signature_blob( )
-        iv_exchange_hash = c_exchange_hash )
-      exp = abap_true ).
+    cl_abap_unit_assert=>assert_true( zcl_oassh_transport=>verify_server_signature(
+      iv_host_key      = host_key( )
+      iv_signature     = signature_blob( )
+      iv_exchange_hash = c_exchange_hash ) ).
   ENDMETHOD.
 
 
   METHOD signature_tampered_hash.
-    cl_abap_unit_assert=>assert_equals(
-      act = zcl_oassh_transport=>verify_server_signature(
-        iv_host_key      = host_key( )
-        iv_signature     = signature_blob( )
-        iv_exchange_hash = '00' )
-      exp = abap_false ).
+    cl_abap_unit_assert=>assert_false( zcl_oassh_transport=>verify_server_signature(
+      iv_host_key      = host_key( )
+      iv_signature     = signature_blob( )
+      iv_exchange_hash = '00' ) ).
   ENDMETHOD.
 
 
@@ -270,12 +266,10 @@ CLASS ltcl_test IMPLEMENTATION.
     DATA lo_stream TYPE REF TO zcl_oassh_stream.
     lo_stream = NEW #( ).
     lo_stream->string_encode( zcl_oassh_ascii=>to_xstring( 'ssh-dss' ) ).
-    cl_abap_unit_assert=>assert_equals(
-      act = zcl_oassh_transport=>verify_server_signature(
-        iv_host_key      = lo_stream->get( )
-        iv_signature     = signature_blob( )
-        iv_exchange_hash = c_exchange_hash )
-      exp = abap_false ).
+    cl_abap_unit_assert=>assert_false( zcl_oassh_transport=>verify_server_signature(
+      iv_host_key      = lo_stream->get( )
+      iv_signature     = signature_blob( )
+      iv_exchange_hash = c_exchange_hash ) ).
   ENDMETHOD.
 
 
@@ -285,12 +279,10 @@ CLASS ltcl_test IMPLEMENTATION.
     lo_stream = NEW #( ).
     lo_stream->string_encode( zcl_oassh_ascii=>to_xstring( 'ssh-rsa' ) ).
     lo_stream->string_encode( signature_bytes( ) ).
-    cl_abap_unit_assert=>assert_equals(
-      act = zcl_oassh_transport=>verify_server_signature(
-        iv_host_key      = host_key( )
-        iv_signature     = lo_stream->get( )
-        iv_exchange_hash = c_exchange_hash )
-      exp = abap_false ).
+    cl_abap_unit_assert=>assert_false( zcl_oassh_transport=>verify_server_signature(
+      iv_host_key      = host_key( )
+      iv_signature     = lo_stream->get( )
+      iv_exchange_hash = c_exchange_hash ) ).
   ENDMETHOD.
 
 
